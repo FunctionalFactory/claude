@@ -2,26 +2,9 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Heart, MapPin, Wifi, Coffee } from "lucide-react";
+import { City } from "@/lib/types";
 
-export interface CityData {
-  id: string;
-  name: string;
-  region: string;
-  rating: number;
-  reviewCount: number;
-  monthlyBudget: number;
-  tags: string[];
-  status?: "HOT" | "NEW" | "RECOMMENDED";
-  description: string;
-  highlights: {
-    wifi: number;
-    coworking: number;
-    cost: number;
-    safety: number;
-  };
-  imageUrl?: string;
-  rank?: number;
-}
+export type CityData = City;
 
 interface CityCardProps {
   city: CityData;
@@ -63,7 +46,7 @@ export default function CityCard({
   };
 
   return (
-    <Link href={`/cities/${city.id}`} className={className}>
+    <Link href={`/cities/${city.slug}`} className={className}>
       <Card className={`group cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col overflow-hidden ${sizeClasses[size]}`}>
         {/* 배경 이미지 영역 */}
         <div className="relative h-40 w-full flex-shrink-0 bg-gradient-to-br from-blue-100 to-green-100">

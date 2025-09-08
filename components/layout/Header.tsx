@@ -1,11 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { Search, Menu } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { createClient } from "@/utils/supabase/server";
+import { logout } from "@/app/login/actions";
+import MobileMenuButton from "./MobileMenuButton";
 
-export default function Header() {
+export default async function Header() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card backdrop-blur supports-[backdrop-filter]:bg-card/95">
       <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
@@ -24,14 +27,15 @@ export default function Header() {
 
         {/* 데스크톱 검색창 */}
         <div className="hidden flex-1 max-w-md mx-8 md:flex">
-          <div className="relative w-full">
+          <form action="/search" method="GET" className="relative w-full">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
+              name="q"
               type="search"
               placeholder="어떤 도시를 찾고 계신가요?"
               className="pl-10 pr-4"
             />
-          </div>
+          </form>
         </div>
 
         {/* 데스크톱 네비게이션 */}
@@ -41,38 +45,46 @@ export default function Header() {
 
         {/* 로그인/회원가입 버튼 */}
         <div className="hidden md:flex items-center space-x-3 ml-8">
-          <Button variant="ghost" size="sm">
-            로그인
-          </Button>
-          <Button size="sm">
-            회원가입
-          </Button>
+          {user ? (
+            <>
+              <span className="text-sm text-muted-foreground">
+                {user.email}
+              </span>
+              <form action={logout}>
+                <Button variant="ghost" size="sm" type="submit">
+                  로그아웃
+                </Button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" size="sm" asChild>
+                <Link href="/login">로그인</Link>
+              </Button>
+              <Button size="sm" asChild>
+                <Link href="/register">회원가입</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* 모바일 메뉴 버튼 */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => {
-            // 모바일 메뉴 토글 로직
-          }}
-        >
-          <Menu className="h-5 w-5" />
-          <span className="sr-only">메뉴 열기</span>
-        </Button>
+        <div className="md:hidden">
+          <MobileMenuButton />
+        </div>
       </div>
 
       {/* 모바일 검색창 */}
       <div className="border-t px-4 py-3 md:hidden">
-        <div className="relative">
+        <form action="/search" method="GET" className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            name="q"
             type="search"
             placeholder="도시 검색..."
             className="pl-10 pr-4"
           />
-        </div>
+        </form>
       </div>
     </header>
   );

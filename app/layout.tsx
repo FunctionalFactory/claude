@@ -9,6 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: {
     default: "Korea Nomad | 한국 노마드 가이드 - 당신에게 완벽한 도시를 찾아보세요",
     template: "%s | Korea Nomad"

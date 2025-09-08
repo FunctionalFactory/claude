@@ -139,14 +139,14 @@ export interface SearchResult {
 }
 
 // API 응답 타입들
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
   message?: string;
   error?: {
     code: string;
     message: string;
-    details?: any;
+    details?: unknown;
   };
   pagination?: {
     total: number;
@@ -241,7 +241,7 @@ export interface Notification {
   type: "review_like" | "post_reply" | "event_reminder" | "city_update" | "system";
   title: string;
   message: string;
-  data?: any; // 추가 데이터 (링크, ID 등)
+  data?: unknown; // 추가 데이터 (링크, ID 등)
   isRead: boolean;
   createdAt: string;
 }
@@ -255,9 +255,9 @@ export interface ContactForm {
   type: "general" | "business" | "support" | "bug_report";
 }
 
-export interface ReviewForm extends Omit<Review, "id" | "userId" | "user" | "likes" | "helpfulCount" | "isVerified" | "createdAt" | "updatedAt"> {}
+export type ReviewForm = Omit<Review, "id" | "userId" | "user" | "likes" | "helpfulCount" | "isVerified" | "createdAt" | "updatedAt">;
 
-export interface PostForm extends Omit<CommunityPost, "id" | "authorId" | "author" | "likes" | "views" | "replyCount" | "isSticky" | "isClosed" | "createdAt" | "updatedAt"> {}
+export type PostForm = Omit<CommunityPost, "id" | "authorId" | "author" | "likes" | "views" | "replyCount" | "isSticky" | "isClosed" | "createdAt" | "updatedAt">;
 
 // 라우팅 관련 타입들
 export interface PageProps {

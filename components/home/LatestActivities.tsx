@@ -43,7 +43,6 @@ export default function LatestActivities() {
       id: "1",
       user: {
         name: "김노마드",
-        avatar: "/avatars/user1.jpg",
         badge: "베테랑"
       },
       city: {
