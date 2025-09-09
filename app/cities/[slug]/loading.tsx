@@ -1,11 +1,17 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+// Server Component인 Header/Footer는 로딩 중에는 제거
 
 export default function CityDetailLoading() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      {/* 로딩 중에는 간단한 헤더만 표시 */}
+      <div className="w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="container flex h-16 items-center px-4">
+          <div className="flex items-center space-x-2">
+            <span className="font-bold text-xl">Korea Nomad</span>
+          </div>
+        </div>
+      </div>
       
       <main>
         {/* 히어로 섹션 스켈레톤 */}
@@ -107,7 +113,12 @@ export default function CityDetailLoading() {
         </div>
       </main>
 
-      <Footer />
+      {/* 로딩 중에는 간단한 푸터만 표시 */}
+      <footer className="border-t bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="container flex items-center justify-center h-16 px-4">
+          <Skeleton className="h-4 w-48" />
+        </div>
+      </footer>
     </div>
   );
 }

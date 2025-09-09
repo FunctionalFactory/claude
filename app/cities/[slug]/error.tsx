@@ -4,8 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+// Header와 Footer는 서버 컴포넌트이므로 클라이언트 에러 페이지에서 제거
 import { AlertTriangle, Home, RefreshCw, ChevronLeft } from 'lucide-react';
 
 interface ErrorProps {
@@ -21,7 +20,14 @@ export default function CityDetailError({ error, reset }: ErrorProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      {/* 에러 페이지는 독립적으로 작동하도록 Header 제거 */}
+      <div className="w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="container flex h-16 items-center px-4">
+          <Link href="/" className="flex items-center space-x-2">
+            <span className="font-bold text-xl">Korea Nomad</span>
+          </Link>
+        </div>
+      </div>
       
       <main className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto text-center">
@@ -104,7 +110,14 @@ export default function CityDetailError({ error, reset }: ErrorProps) {
         </div>
       </main>
 
-      <Footer />
+      {/* 에러 페이지는 독립적으로 작동하도록 Footer도 간단하게 구현 */}
+      <footer className="border-t bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="container flex items-center justify-center h-16 px-4">
+          <p className="text-sm text-muted-foreground">
+            © 2024 Korea Nomad. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
