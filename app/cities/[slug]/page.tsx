@@ -27,11 +27,12 @@ import {
 import Link from "next/link";
 
 interface CityDetailPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: CityDetailPageProps): Promise<Metadata> {
-  const city = getCityBySlug(params.slug);
+  const { slug } = await params;
+  const city = getCityBySlug(slug);
   
   if (!city) {
     return {
@@ -46,8 +47,9 @@ export async function generateMetadata({ params }: CityDetailPageProps): Promise
   };
 }
 
-export default function CityDetailPage({ params }: CityDetailPageProps) {
-  const city = getCityBySlug(params.slug);
+export default async function CityDetailPage({ params }: CityDetailPageProps) {
+  const { slug } = await params;
+  const city = getCityBySlug(slug);
   
   if (!city) {
     notFound();

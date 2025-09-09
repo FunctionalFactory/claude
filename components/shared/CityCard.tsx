@@ -1,4 +1,7 @@
+'use client';
+
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Heart, MapPin, Wifi, Coffee } from "lucide-react";
@@ -47,20 +50,26 @@ export default function CityCard({
 
   return (
     <Link href={`/cities/${city.slug}`} className={className}>
-      <Card className={`group cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col overflow-hidden ${sizeClasses[size]}`}>
+      <Card className={`group cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:scale-[1.02] active:scale-[0.98] active:transition-transform active:duration-75 flex flex-col overflow-hidden ${sizeClasses[size]} ring-0 hover:ring-2 hover:ring-primary/20`}>
         {/* 배경 이미지 영역 */}
-        <div className="relative h-40 w-full flex-shrink-0 bg-gradient-to-br from-blue-100 to-green-100">
+        <div className="relative h-40 w-full flex-shrink-0 bg-gradient-to-br from-blue-100 to-green-100 overflow-hidden">
             {city.imageUrl ? (
-              <img
+              <Image
                 src={city.imageUrl}
-                alt={city.name}
-                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                alt={`${city.name} 도시 전경`}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                placeholder="blur"
+                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-4xl">
+              <div className="flex h-full items-center justify-center text-4xl transition-transform duration-500 group-hover:scale-110 bg-gradient-to-br from-blue-100 to-green-100">
                 🏙️
               </div>
             )}
+            {/* 호버 시 오버레이 효과 */}
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 ease-out" />
 
             {/* 랭킹 배지 */}
             {showRank && city.rank && (
@@ -79,18 +88,25 @@ export default function CityCard({
             )}
 
             {/* 찜하기 버튼 */}
-            <button className="absolute bottom-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white transition-colors">
-              <Heart className="h-4 w-4 text-gray-600 hover:text-red-500 transition-colors" />
+            <button 
+              className="absolute bottom-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full hover:bg-white hover:scale-110 active:scale-95 transition-all duration-200 shadow-md hover:shadow-lg group/heart"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                // TODO: 찜하기 로직 구현
+              }}
+            >
+              <Heart className="h-4 w-4 text-gray-600 group-hover/heart:text-red-500 group-hover/heart:fill-red-500 transition-all duration-200" />
             </button>
           </div>
 
-        <CardContent className="p-4 flex-1 flex flex-col">
+        <CardContent className="p-3 sm:p-4 flex-1 flex flex-col">
           {/* 도시명 및 지역 */}
           <div className="mb-2">
-            <h3 className="text-lg font-bold text-gray-900 mb-1">{city.name}</h3>
-            <div className="flex items-center text-sm text-muted-foreground">
-              <MapPin className="h-3 w-3 mr-1" />
-              {city.region}
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1 group-hover:text-primary transition-colors duration-300 leading-tight">{city.name}</h3>
+            <div className="flex items-center text-xs sm:text-sm text-muted-foreground group-hover:text-gray-600 transition-colors duration-300">
+              <MapPin className="h-3 w-3 mr-1 group-hover:text-primary transition-colors duration-300 flex-shrink-0" />
+              <span className="truncate">{city.region}</span>
             </div>
           </div>
 
